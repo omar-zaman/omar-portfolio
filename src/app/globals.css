@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/*
+ * For the "One screen, four layers" section, where part of it stays in place
+ * while the page scrolls. It needs motion to be allowed and a window tall
+ * enough for the content. layer-explorer.tsx has the same condition.
+ */
+@custom-variant pinned {
+  @media (prefers-reduced-motion: no-preference) and (((width < 64rem) and (height >= 30rem)) or ((width >= 64rem) and (height >= 40rem))) {
+    @slot;
+  }
+}
+
 /* Design tokens. Values come from section 6 of docs/PORTFOLIO-BRIEF.md. */
 @theme {
   /* Remove Tailwind's default palette, so only the brief's colours exist. */

@@ -164,13 +164,18 @@ export type Project = {
 export type Work = { heading: string; projects: Project[] };
 
 export type Portrait = {
+  /** `bust` and `body` need the file at `model`. See public/models/README.md. */
   mode: "photo" | "bust" | "body";
   photo: string;
   alt: string;
   model: string;
+  /** Applied after the model is fitted to the box, so 1 fills it. */
   scale: number;
-  position: [number, number, number];
+  /** Right, up and towards the viewer. The box is 2 units high. */
+  position: [x: number, y: number, z: number];
+  /** In degrees. Use it if the model does not face the viewer. */
   rotationY: number;
+  /** Names of animations inside the model, for `body` only. */
   idleClip: string;
   greetClip: string;
 };

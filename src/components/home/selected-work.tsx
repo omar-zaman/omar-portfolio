@@ -1,11 +1,10 @@
-import Image from "next/image";
 import { Section } from "@/components/layout/section";
 import { TextLink } from "@/components/ui/link";
+import { ProjectFigure } from "@/components/work/project-figure";
 import { getContent } from "@/content";
 
 type Project = ReturnType<typeof getContent>["work"]["projects"][number];
 
-/** The whole screenshot at its own proportions, never cropped. */
 function LeadImage({
   project,
   sizes,
@@ -16,22 +15,8 @@ function LeadImage({
   className?: string;
 }) {
   const image = project.images.find(({ lead }) => lead);
-  if (!image) return null;
-
   return (
-    <figure className={className}>
-      <Image
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        sizes={sizes}
-        className="h-auto w-full rounded-md border border-text-muted/30"
-      />
-      <figcaption className="mt-2 text-base text-(--tone-muted)">
-        {image.caption}
-      </figcaption>
-    </figure>
+    image && <ProjectFigure image={image} sizes={sizes} className={className} />
   );
 }
 

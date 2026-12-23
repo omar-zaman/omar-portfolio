@@ -18,7 +18,7 @@ export function Header() {
   return (
     <header
       data-tone="dark"
-      className="sticky top-0 z-10 h-(--header-height) border-b border-(--tone-muted)/40"
+      className="print:hidden sticky top-0 z-10 h-(--header-height) border-b border-(--tone-muted)/40"
     >
       <div className="page-container flex h-full items-center justify-between">
         <TextLink variant="nav" href="/" className="py-2 text-h4 font-semibold">

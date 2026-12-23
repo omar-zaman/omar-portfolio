@@ -16,6 +16,14 @@ export const experience: Experience = {
         },
         { title: "Intern", period: "June 2025 – around December 2025" },
       ],
+      projectSlug: "staffvertex",
+      resumePoints: [
+        "Worked on the landing, How It Works, About and Contact pages.",
+        "Worked on three reports: members, projects, and time and activity, which is live in the app.",
+        "Contributed to the Members and Projects modules, and fixed bugs across the product.",
+        "Tested other developers' features with Playwright, and helped with occasional back-end work.",
+        "Used AI coding tools for some of this work.",
+      ],
     },
   ],
   education: [

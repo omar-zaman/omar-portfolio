@@ -66,6 +66,10 @@ export type Experience = {
     period: string;
     summary: string;
     roles: { title: string; period: string }[];
+    /** The product worked on in this job. */
+    projectSlug: string;
+    /** Résumé bullets for the whole job. Each starts with a verb. */
+    resumePoints: string[];
   }[];
   education: {
     degree: string;
@@ -93,11 +97,31 @@ export type Skills = {
   };
 };
 
+/** Steps joined by arrows. */
+export type Diagram = {
+  caption: string;
+  steps: { title: string; text: string }[];
+  /** Labels an extra arrow from the last step back to the first. */
+  returnLabel?: string;
+};
+
+/** Copy can mark code with backticks, for example `req`. */
 export type CaseStudySection = {
-  id: "problem" | "how-it-works" | "hard-part" | "result" | "next";
+  id:
+    | "problem"
+    | "public-pages"
+    | "reports"
+    | "how-it-works"
+    | "hard-part"
+    | "testing"
+    | "result"
+    | "next";
   heading: string;
   paragraphs?: string[];
   points?: string[];
+  /** Short texts, each beside the image that has the same `item` title. */
+  items?: { title: string; text: string }[];
+  diagram?: Diagram;
 };
 
 export type ProjectImage = {
@@ -108,6 +132,10 @@ export type ProjectImage = {
   caption: string;
   /** The main image of the project. Set on exactly one image per project. */
   lead?: true;
+  /** The part of the project page that shows it. The lead image needs none. */
+  section?: "my-part" | CaseStudySection["id"];
+  /** The title of the item in that section that the image sits beside. */
+  item?: string;
 };
 
 export type Project = {
@@ -115,14 +143,21 @@ export type Project = {
   name: string;
   type: string;
   summary: string;
+  /**
+   * For team work at a company. The page then opens with this role and
+   * Omar's part, so it is clear what was his.
+   */
+  employment?: { intro: string; role: string; team: string };
   credit: Draft<{ text: string }>;
   myPart: Draft<{ text: string }>[];
+  /** Résumé bullets. Left out for work that the résumé lists as a job. */
+  resumePoints?: string[];
   layers: Draft<{ name: LayerName }>[];
   /** Left out when Omar chose not to list one. */
   stack?: Draft<{ items: string[] }>;
   links: Link[];
   images: Draft<ProjectImage>[];
-  /** In page order: problem, how it works, hard part, result, next. */
+  /** In page order. */
   sections: Draft<CaseStudySection>[];
 };
 

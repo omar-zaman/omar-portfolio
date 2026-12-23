@@ -15,7 +15,7 @@ export function Footer() {
   return (
     <footer
       data-tone="dark"
-      className="border-t border-(--tone-muted)/40 py-8"
+      className="print:hidden border-t border-(--tone-muted)/40 py-8"
     >
       <div className="page-container flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <p className="text-(--tone-muted)">

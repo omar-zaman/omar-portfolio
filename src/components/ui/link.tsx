@@ -6,10 +6,10 @@ export type AnchorProps = ComponentPropsWithoutRef<"a"> & { href: string };
 /**
  * An unstyled <a>. Pages on this site also get client-side navigation.
  * Links with a #hash stay native, because next/link scrolls to the section
- * without moving keyboard focus there.
+ * without moving keyboard focus there. So do links to files, such as images.
  */
 export function Anchor({ href, ...props }: AnchorProps) {
-  return href.startsWith("/") && !href.includes("#") ? (
+  return href.startsWith("/") && !/[#.]/.test(href) ? (
     <NextLink href={href} {...props} />
   ) : (
     <a href={href} {...props} />

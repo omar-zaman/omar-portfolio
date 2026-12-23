@@ -9,20 +9,20 @@ export const work: Work = {
       type: "Professional work at Alphinex Solutions",
       summary:
         "Time tracking and project management for remote and hybrid teams, with a desktop app and a web dashboard.",
-      credit: { todo: "Credit line, including whether AI coding tools were used." },
+      credit: {
+        text: "Professional work at Alphinex Solutions, sometimes using AI coding tools.",
+      },
       myPart: [
         { text: "The landing, How It Works, About and Contact pages" },
-        { text: "Reports inside the app" },
-        { todo: "Which reports did you build or work on?" },
+        {
+          text: "Three reports: members, projects, and time and activity. The time and activity report is live in the app.",
+        },
+        { text: "Work on the Members and Projects modules" },
         { text: "Bug fixes across the product" },
         { text: "Testing other developers' features with Playwright" },
         { text: "Occasional back-end work" },
       ],
-      layers: [
-        { name: "Interface" },
-        { name: "API", todo: "Confirm whether your back-end work counts as API." },
-      ],
-      stack: { todo: "Which tools were used?" },
+      layers: [{ name: "Interface" }],
       links: [{ label: "Live site", href: "https://www.staffvertex.com/" }],
       images: [
         {
@@ -61,15 +61,46 @@ export const work: Work = {
           alt: "Contact page with email addresses and a message form",
           caption: "Contact page",
         },
+        {
+          todo: "Hidden: shows an empty workspace. Replace with a screenshot that has sample data.",
+          src: "/images/work/staffvertex/06-time-and-activity-report.png",
+          width: 1902,
+          height: 892,
+          alt: "Time and Activity report with date, member, project and task filters, summary totals and an empty results table",
+          caption: "Time and Activity report, shown in an empty workspace",
+        },
+        {
+          todo: "Hidden: shows an empty workspace. Replace with a screenshot that has sample data.",
+          src: "/images/work/staffvertex/07-members.png",
+          width: 1920,
+          height: 888,
+          alt: "Members page with status tabs, search, filters and one member card",
+          caption: "Members module",
+        },
+        {
+          todo: "Hidden: shows an empty workspace. Replace with a screenshot that has sample data.",
+          src: "/images/work/staffvertex/08-projects.png",
+          width: 1920,
+          height: 894,
+          alt: "Projects page with status tabs, filters, sorting and one project card",
+          caption: "Projects module",
+        },
       ],
       sections: [
-        { id: "problem", todo: "What problem did your work solve?" },
         {
-          id: "hard-part",
-          todo: "One hard bug or feature, and how it was solved.",
+          id: "problem",
+          heading: "The problem",
+          paragraphs: [
+            "Companies with remote or hybrid employees need a way to manage projects and track time. StaffVertex is built for them.",
+          ],
         },
-        { id: "result", todo: "Any result that can be backed up." },
-        { id: "next", todo: "What would you do next?" },
+        {
+          id: "next",
+          heading: "What I'd do next",
+          paragraphs: [
+            "I'd add more Playwright tests around the reports, so changes to the numbers are caught early.",
+          ],
+        },
       ],
     },
     {
@@ -82,9 +113,7 @@ export const work: Work = {
         text: "Team entry at HackData V2 with Asif Ali, built with AI coding tools.",
       },
       myPart: [
-        {
-          todo: "Confirm any other team members, and exactly which parts were yours.",
-        },
+        { text: "I did most of the work myself, and Asif Ali assisted me." },
       ],
       layers: [
         { name: "Interface" },
@@ -129,7 +158,13 @@ export const work: Work = {
         },
       ],
       sections: [
-        { id: "problem", todo: "What problem were you solving?" },
+        {
+          id: "problem",
+          heading: "The problem",
+          paragraphs: [
+            "Apps need realistic data for testing and demos. Writing it by hand is slow, using real customer data risks people's privacy, and random rows often break the links between tables. DataForge generates data that keeps those links intact.",
+          ],
+        },
         {
           id: "how-it-works",
           heading: "How it works",
@@ -149,8 +184,13 @@ export const work: Work = {
             "Keeping linked tables consistent, then proving it with the checks.",
           ],
         },
-        { id: "result", todo: "Any result that can be backed up." },
-        { id: "next", todo: "What would you do next?" },
+        {
+          id: "next",
+          heading: "What I'd do next",
+          paragraphs: [
+            "I'd put a public demo online so people can try it without setting it up.",
+          ],
+        },
       ],
     },
     {
@@ -159,8 +199,10 @@ export const work: Work = {
       type: "Personal project",
       summary:
         "A factory management system for items, materials, suppliers, customers, orders, payments, stock and reports.",
-      credit: { todo: "Credit line, including whether AI coding tools were used." },
-      myPart: [{ todo: "Confirm that you built all of it yourself." }],
+      credit: {
+        text: "Personal project, with some features and fixes built using Cursor, an AI coding tool.",
+      },
+      myPart: [{ text: "I built the whole project on my own." }],
       layers: [
         { name: "Interface" },
         { name: "Logic" },
@@ -197,7 +239,13 @@ export const work: Work = {
         },
       ],
       sections: [
-        { id: "problem", todo: "Who or what inspired it?" },
+        {
+          id: "problem",
+          heading: "Why I built it",
+          paragraphs: [
+            "This was one of the first projects I built to practise my skills.",
+          ],
+        },
         {
           id: "how-it-works",
           heading: "How it works",
@@ -214,8 +262,13 @@ export const work: Work = {
             "The migration. A small adapter gives the existing Express controllers the `req` and `res` they expect inside Next.js route handlers. The business logic could stay, while the Express server, routes and middleware were removed.",
           ],
         },
-        { id: "result", todo: "Does anyone use it?" },
-        { id: "next", todo: "What would you do next?" },
+        {
+          id: "next",
+          heading: "What I'd do next",
+          paragraphs: [
+            "I'd add automated tests for the stock rules, because every order depends on them.",
+          ],
+        },
       ],
     },
     {
@@ -224,10 +277,21 @@ export const work: Work = {
       type: "Personal project",
       summary:
         "A study tool for CSC103 Programming Fundamentals (Java), made for my classmates.",
-      credit: { todo: "Credit line, including whether AI coding tools were used." },
-      myPart: [{ todo: "Confirm that you built all of it yourself." }],
+      credit: {
+        text: "Personal project, built alone with AI coding tools.",
+      },
+      myPart: [{ text: "I built the whole project on my own." }],
       layers: [{ name: "Interface" }, { name: "Logic" }],
-      stack: { todo: "What is the exact stack?" },
+      stack: {
+        items: [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Zustand",
+          "Framer Motion",
+        ],
+      },
       links: [
         { label: "Live site", href: "https://stack-sight-omega.vercel.app/" },
       ],
@@ -275,12 +339,13 @@ export const work: Work = {
             "No back end",
           ],
         },
-        { id: "hard-part", todo: "One hard part, and how you solved it." },
         {
-          id: "result",
-          todo: "A classmate quote, if you have permission to use it.",
+          id: "next",
+          heading: "What I'd do next",
+          paragraphs: [
+            "I'd cover the rest of the Java course and add more practice exercises.",
+          ],
         },
-        { id: "next", todo: "What would you do next?" },
       ],
     },
   ],

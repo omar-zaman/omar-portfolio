@@ -118,7 +118,8 @@ export type Project = {
   credit: Draft<{ text: string }>;
   myPart: Draft<{ text: string }>[];
   layers: Draft<{ name: LayerName }>[];
-  stack: Draft<{ items: string[] }>;
+  /** Left out when Omar chose not to list one. */
+  stack?: Draft<{ items: string[] }>;
   links: Link[];
   images: Draft<ProjectImage>[];
   /** In page order: problem, how it works, hard part, result, next. */

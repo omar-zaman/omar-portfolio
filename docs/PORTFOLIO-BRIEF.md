@@ -104,10 +104,14 @@ Each project page follows the same order: summary, my part, the problem, how it 
 ### StaffVertex (`/work/staffvertex`)
 - Type: professional work at Alphinex Solutions. Link: https://www.staffvertex.com/
 - What it is: time tracking and project management for remote and hybrid teams, with a desktop app and a web dashboard.
-- Omar's part: the landing, How It Works, About and Contact pages; reports inside the app; bug fixes across the product; testing other developers' features with Playwright; occasional back-end work.
-- Layers: Interface. Add API only if confirmed.
-- Screenshots: allowed.
-- TODO (Omar): which reports, one hard bug or feature and how it was solved, tools used, any result that can be backed up.
+- Omar's part: the landing, How It Works, About and Contact pages; three reports (members, projects, and time and activity); work on the Members and Projects modules; bug fixes across the product; testing other developers' features with Playwright; occasional back-end work.
+- Reports: the time and activity report is the one currently live in the app.
+- Credit line: "Professional work at Alphinex Solutions, sometimes using AI coding tools."
+- Layers: Interface.
+- Screenshots: allowed. Use the landing, dashboard preview, How It Works, About and Contact images. The three app screenshots (reports, members, projects) stay hidden until they are retaken with sample data.
+- Problem: companies with remote or hybrid employees need a way to manage projects and track time.
+- Left out by choice: stack, hard part, result, details of back-end work.
+- What I'd do next: "I'd add more Playwright tests around the reports, so changes to the numbers are caught early."
 
 ### DataForge (`/work/dataforge`)
 - Type: team entry at HackData V2. Code: https://github.com/omar-zaman/dataforge
@@ -123,7 +127,10 @@ Each project page follows the same order: summary, my part, the problem, how it 
 - Hard part to feature: keeping linked tables consistent, then proving it with the checks.
 - Stack: Next.js, React, TypeScript, Tailwind CSS, MongoDB, Prisma, NextAuth, BullMQ, Redis, S3, Vercel AI SDK, Gemini.
 - Layers: all four. No live demo, so show screenshots and a code link.
-- TODO (Omar): confirm any other team members and exactly which parts were yours.
+- Omar's part: he did most of the work himself, and Asif Ali assisted. There were no other team members.
+- Problem: "Apps need realistic data for testing and demos. Writing it by hand is slow, using real customer data risks people's privacy, and random rows often break the links between tables. DataForge generates data that keeps those links intact."
+- Left out by choice: result.
+- What I'd do next: "I'd put a public demo online so people can try it without setting it up."
 
 ### Omam FMS (`/work/omam-fms`)
 - Type: personal project. Code: https://github.com/omar-zaman/omam-fms
@@ -135,7 +142,11 @@ Each project page follows the same order: summary, my part, the problem, how it 
 - Hard part to feature: the migration. A small adapter gives the existing Express controllers the `req` and `res` they expect inside Next.js route handlers. The business logic could stay, while the Express server, routes and middleware were removed.
 - Stack: Next.js, React, JavaScript, Tailwind CSS, MongoDB, Mongoose, NextAuth.
 - Layers: all four.
-- TODO (Omar): who or what inspired it, and whether anyone uses it. Say nothing about real use until confirmed.
+- Why: one of the first projects Omar built to practise his skills.
+- Credit line: "Personal project, with some features and fixes built using Cursor, an AI coding tool."
+- Nobody uses it. Never suggest that it is in real use.
+- Omar's part: he built the whole project on his own.
+- What I'd do next: "I'd add automated tests for the stock rules, because every order depends on them."
 
 ### StackSight (`/work/stacksight`)
 - Type: personal project. Live: https://stack-sight-omega.vercel.app/
@@ -143,7 +154,11 @@ Each project page follows the same order: summary, my part, the problem, how it 
 - Content: 6 modules, 21 lessons, a quiz for each module, progress tracking, weak-topic flags for scores below 60%, bookmarks, a 2-minute Flash-Trace challenge, and an editor that runs a subset of Java in the browser.
 - No back end.
 - Layers: Interface and Logic.
-- TODO (Omar): exact stack, whether AI tools were used, one hard part, and a classmate quote if you have permission.
+- Omar's part: he built the whole project on his own.
+- Credit line: "Personal project, built alone with AI coding tools."
+- Left out by choice: hard part, classmate quote.
+- Stack (from its package.json): Next.js, React, TypeScript, Tailwind CSS, Zustand, Framer Motion. Do not add Zustand or Framer Motion to the Skills section.
+- What I'd do next: "I'd cover the rest of the Java course and add more practice exercises."
 
 ## 6. Visual design
 

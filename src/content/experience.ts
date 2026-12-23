@@ -1,0 +1,38 @@
+import type { Experience } from "./types";
+
+export const experience: Experience = {
+  heading: "From intern to React Developer in about six months",
+  jobs: [
+    {
+      company: "Alphinex Solutions",
+      companyType: "IT solutions company",
+      workplace: "Remote",
+      period: "June 2025 – November 2026",
+      summary: "Worked on StaffVertex, its own product.",
+      roles: [
+        {
+          title: "React Developer",
+          period: "around December 2025 – November 2026",
+        },
+        { title: "Intern", period: "June 2025 – around December 2025" },
+      ],
+    },
+  ],
+  education: [
+    {
+      degree: "Bachelor's degree in Artificial Intelligence",
+      school: "COMSATS University Islamabad, Wah Campus",
+      period: "September 2026 – August 2030 (expected)",
+      status: "Currently in the first semester.",
+    },
+  ],
+  hackathons: [
+    {
+      name: "HackData V2",
+      place: "COMSATS",
+      role: "Participant",
+      entry: "Team entry: DataForge",
+      projectSlug: "dataforge",
+    },
+  ],
+};

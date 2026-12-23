@@ -11,6 +11,8 @@ export const LEFT = { x: -208, y: 78 };
 export const FRONT = { x: 112, y: 198 };
 export const RIGHT = { x: 320, y: 120 };
 export const THICKNESS = 16;
+/** The SVG transform that tilts a flat slab. The corners follow from it. */
+export const TILT = "matrix(0.8 0.3 -0.8 0.3 0 0)";
 
 /** Where the first slab's back corner sits in the drawing. */
 export const ORIGIN = { x: 210, y: 4 };

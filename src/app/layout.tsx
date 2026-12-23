@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { getContent } from "@/content";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const hankenGrotesk = Hanken_Grotesk({
@@ -17,11 +17,10 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: "400",
 });
 
-const { profile } = getContent();
-
 export const metadata: Metadata = {
-  title: profile.name,
-  description: profile.headline,
+  // Titles, descriptions and canonical URLs are set by each page. A canonical
+  // URL here would be inherited by pages that do not have their own.
+  metadataBase: siteUrl,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

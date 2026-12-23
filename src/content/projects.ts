@@ -9,6 +9,7 @@ export const work: Work = {
       type: "Professional work at Alphinex Solutions",
       summary:
         "Time tracking and project management for remote and hybrid teams, with a desktop app and a web dashboard.",
+      tagline: "Time tracking for remote and hybrid teams",
       employment: {
         intro:
           "Companies with remote or hybrid employees need a way to manage projects and track time. StaffVertex is a live product built for them.",
@@ -157,6 +158,7 @@ export const work: Work = {
       type: "Team entry at HackData V2",
       summary:
         "A full-stack app that generates realistic test data and documents from a schema you design.",
+      tagline: "Realistic test data from your own schema",
       credit: {
         text: "Team entry at HackData V2 with Asif Ali, built with AI coding tools.",
       },
@@ -271,6 +273,7 @@ export const work: Work = {
       type: "Personal project",
       summary:
         "A factory management system for items, materials, suppliers, customers, orders, payments, stock and reports.",
+      tagline: "A factory management system",
       credit: {
         text: "Personal project, with some features and fixes built using Cursor, an AI coding tool.",
       },
@@ -376,6 +379,7 @@ export const work: Work = {
       type: "Personal project",
       summary:
         "A study tool for CSC103 Programming Fundamentals (Java), made for my classmates.",
+      tagline: "A Java study tool for my classmates",
       credit: {
         text: "Personal project, built alone with AI coding tools.",
       },

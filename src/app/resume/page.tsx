@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/link";
 import { getContent } from "@/content";
+import { homeImage, pageMetadata } from "@/lib/page-metadata";
 
 const { profile } = getContent();
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: `Résumé | ${profile.name}`,
-  description: `Résumé of ${profile.name}. ${profile.headline}.`,
-};
+  description: profile.meta.resumeDescription,
+  path: "/resume",
+  image: homeImage,
+});
 
 /** Printed links show their address, because paper cannot be clicked. */
 const address = (href: string) =>

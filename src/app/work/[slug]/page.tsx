@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/layout/json-ld";
 import { Section } from "@/components/layout/section";
 import { ButtonLink } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/link";
@@ -8,6 +9,8 @@ import { Copy } from "@/components/work/copy";
 import { LayerMap } from "@/components/work/layer-map";
 import { ProjectFigure } from "@/components/work/project-figure";
 import { getContent } from "@/content";
+import { pageMetadata } from "@/lib/page-metadata";
+import { projectData } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return getContent().work.projects.map(({ slug }) => ({ slug }));
@@ -21,10 +24,17 @@ export async function generateMetadata({
   const project = work.projects.find((item) => item.slug === slug);
   if (!project) notFound();
 
-  return {
+  const path = `/work/${slug}`;
+  return pageMetadata({
     title: `${project.name} | ${profile.name}`,
-    description: project.summary,
-  };
+    // The type shows that this page is about Omar's work, not the product's own site.
+    description: `${project.summary} ${project.type}.`,
+    path,
+    image: {
+      url: `${path}/opengraph-image`,
+      alt: `${project.name}. ${project.tagline}.`,
+    },
+  });
 }
 
 export default async function ProjectPage({
@@ -190,6 +200,8 @@ export default async function ProjectPage({
         </p>
         <p className="mt-2 max-w-copy text-(--tone-muted)">{next.summary}</p>
       </Section>
+
+      <JsonLd data={projectData(project)} />
     </article>
   );
 }

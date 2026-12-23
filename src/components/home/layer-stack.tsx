@@ -7,11 +7,9 @@ import {
   slabs,
   STEP,
   THICKNESS,
+  TILT,
   type Tone,
 } from "./layer-drawing";
-
-/** Tilts a flat slab. The corners in layer-drawing.ts follow from it. */
-const TILT = "matrix(0.8 0.3 -0.8 0.3 0 0)";
 
 const fills: Record<Tone, string> = {
   bar: "fill-blue-light",

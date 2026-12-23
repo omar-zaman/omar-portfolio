@@ -14,6 +14,13 @@ export const profile: Profile = {
     { name: "English", level: "professional" },
     { name: "Urdu", level: "fluent" },
   ],
+  meta: {
+    homeTitle: "Omar Zaman | React Developer (MERN Stack)",
+    homeDescription:
+      "Omar Zaman is a React developer who works across the MERN stack. See his projects and résumé. Available for remote work, 25–30 hours a week.",
+    resumeDescription:
+      "Résumé of Omar Zaman, a React developer who works across the MERN stack: experience, projects, skills and education.",
+  },
   hero: {
     heading:
       "I'm Omar Zaman, a React developer who works across the MERN stack.",

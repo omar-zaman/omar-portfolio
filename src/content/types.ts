@@ -40,6 +40,12 @@ export type Profile = {
   linkedin: string;
   availability: string;
   languages: { name: string; level: string }[];
+  /** Titles and descriptions for search results and shared links. */
+  meta: {
+    homeTitle: string;
+    homeDescription: string;
+    resumeDescription: string;
+  };
   hero: {
     heading: string;
     text: string;
@@ -143,6 +149,8 @@ export type Project = {
   name: string;
   type: string;
   summary: string;
+  /** At most about 40 characters, so it fits on one line of the share image. */
+  tagline: string;
   /**
    * For team work at a company. The page then opens with this role and
    * Omar's part, so it is clear what was his.

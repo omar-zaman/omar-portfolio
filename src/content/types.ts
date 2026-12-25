@@ -45,6 +45,7 @@ export type Profile = {
     homeTitle: string;
     homeDescription: string;
     resumeDescription: string;
+    contactDescription: string;
   };
   hero: {
     heading: string;
@@ -63,7 +64,25 @@ export type Profile = {
     /** 24-hour start time in `timeZone`, used to convert for the visitor. */
     startHour: number;
   };
+  /** The /contact page. It also uses the heading and hours of `contact`. */
+  contactPage: { text: string; emailPrompt: string; form: ContactFormCopy };
 };
+
+export type ContactFormCopy = {
+  fields: {
+    name: FieldCopy;
+    email: FieldCopy & { invalid: string };
+    message: FieldCopy;
+  };
+  submit: string;
+  submitting: string;
+  sent: string;
+  /** The link label must appear once in `text`, where it becomes the email link. */
+  failed: { text: string; linkLabel: string };
+};
+
+/** A form field's label and its error messages. */
+type FieldCopy = { label: string; missing: string; tooLong: string };
 
 export type Experience = {
   heading: string;

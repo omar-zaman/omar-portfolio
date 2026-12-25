@@ -4,6 +4,7 @@ import { work } from "../src/content/projects";
 import { skills } from "../src/content/skills";
 import {
   ALL_PAGES,
+  CONTACT,
   EMAIL,
   expectImagesLoaded,
   hiddenText,
@@ -86,10 +87,11 @@ test.describe("with JavaScript off", () => {
       await expect(page.locator("main").getByText(text)).toBeVisible();
     }
     expect(await hiddenText(page)).toEqual([]);
-    // The address itself and the button.
+    // The address itself. The button goes to the contact page.
     const emailLinks = page.locator(`main a[href="${EMAIL}"]`);
-    await expect(emailLinks).toHaveCount(2);
-    for (const link of await emailLinks.all()) await expect(link).toBeVisible();
+    await expect(emailLinks).toHaveCount(1);
+    await expect(emailLinks).toBeVisible();
+    await expect(page.locator(`main a[href="${CONTACT}"]`)).toBeVisible();
     await expect(layers(page).locator("svg")).toBeVisible();
   });
 });

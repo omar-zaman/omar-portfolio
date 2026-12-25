@@ -1,3 +1,4 @@
+import type { ComponentPropsWithoutRef } from "react";
 import { Anchor, type AnchorProps } from "./link";
 
 const variants = {
@@ -10,13 +11,26 @@ const variants = {
 const base =
   "inline-flex min-h-11 items-center justify-center rounded-md border px-5 py-2 font-semibold no-underline transition-colors duration-200 ease-out";
 
+type Variant = { variant?: keyof typeof variants };
+
 /** A link that looks like a button. Renders a real <a>. */
 export function ButtonLink({
   variant = "primary",
   className = "",
   ...props
-}: AnchorProps & { variant?: keyof typeof variants }) {
+}: AnchorProps & Variant) {
   return (
     <Anchor className={`${base} ${variants[variant]} ${className}`} {...props} />
+  );
+}
+
+/** A real <button> with the same look, for actions such as sending a form. */
+export function Button({
+  variant = "primary",
+  className = "",
+  ...props
+}: ComponentPropsWithoutRef<"button"> & Variant) {
+  return (
+    <button className={`${base} ${variants[variant]} ${className}`} {...props} />
   );
 }

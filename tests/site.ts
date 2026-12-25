@@ -7,6 +7,7 @@ import { expect, type Page } from "@playwright/test";
 export const EMAIL = "mailto:omarzaman.1010@gmail.com";
 export const GITHUB = "https://github.com/omar-zaman";
 export const LINKEDIN = "https://www.linkedin.com/in/omar-zaman-9b8356370/";
+export const CONTACT = "/contact";
 export const RESUME = "/resume";
 export const RESUME_PDF = "/resume/Omar-Zaman-Resume.pdf";
 export const PROJECT_LINKS: Record<string, string> = {
@@ -16,7 +17,7 @@ export const PROJECT_LINKS: Record<string, string> = {
   "/work/stacksight": "https://stack-sight-omega.vercel.app/",
 };
 
-export const PAGES = ["/", RESUME, ...Object.keys(PROJECT_LINKS)];
+export const PAGES = ["/", CONTACT, RESUME, ...Object.keys(PROJECT_LINKS)];
 export const MISSING_PAGE = "/this-page-does-not-exist";
 /** Every page a visitor can see, including the "Page not found" page. */
 export const ALL_PAGES = [...PAGES, MISSING_PAGE];

@@ -3,11 +3,11 @@ import { TextLink } from "@/components/ui/link";
 import { getContent } from "@/content";
 import { MobileMenu } from "./mobile-menu";
 
-// These start with "/" so they also work from pages other than home.
+// The # links start with "/" so they also work from pages other than home.
 const links = [
   { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 const resume = { label: "Résumé", href: "/resume" };
 

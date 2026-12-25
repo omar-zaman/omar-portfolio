@@ -17,7 +17,7 @@ export function Contact() {
       </p>
 
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-7">
-        <ButtonLink href={`mailto:${email}`}>Write an email</ButtonLink>
+        <ButtonLink href="/contact">Write an email</ButtonLink>
         <TextLink href={github} className="py-2">
           GitHub
         </TextLink>

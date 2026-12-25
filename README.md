@@ -1,6 +1,6 @@
 # Omar Zaman's portfolio
 
-The portfolio site of Omar Zaman, a React developer who works across the MERN stack. It has a homepage, a page for each project and a résumé. It is built with Next.js, TypeScript and Tailwind CSS, with one Three.js scene on the homepage.
+The portfolio site of Omar Zaman, a React developer who works across the MERN stack. It has a homepage, a page for each project, a résumé and a contact form. It is built with Next.js, TypeScript and Tailwind CSS, with one Three.js scene on the homepage.
 
 This site was built with AI coding tools.
 
@@ -26,13 +26,24 @@ The last two need a browser. Install it once with `npx playwright install chromi
 
 Before publishing, set the site's address as described in [.env.example](.env.example).
 
+## Set up the contact form
+
+The form at `/contact` sends its messages through [Resend](https://resend.com). Without a key, the rest of the site works, but the form says that the message could not be sent.
+
+1. Create a Resend account **with the address in `src/content/profile.ts`**. The form sends from `onboarding@resend.dev`, Resend's test address, which can only deliver to the account's own address.
+2. Create a key at https://resend.com/api-keys. "Sending access" is enough.
+3. On your computer, add `RESEND_API_KEY=your-key` to `.env.local`, then restart the server. Git ignores this file. Never commit the key.
+4. On Vercel, open the project, then Settings > Environment Variables. Add `RESEND_API_KEY` for Production, mark it as sensitive, and redeploy. A new key only works after a redeploy.
+
+If messages fail, look for "Contact form:" in the server log or the Vercel logs. It gives the reason, but never the visitor's details. The tests always run without a key, so they never send email.
+
 ## Edit the content
 
 All text and links are in `src/content`. Components contain no facts about Omar.
 
 | File | Contents |
 |---|---|
-| `profile.ts` | Name, links, availability, and the hero, about and contact text |
+| `profile.ts` | Name, links, availability, and the hero, about and contact text, including the contact form |
 | `projects.ts` | The projects and their pages |
 | `experience.ts` | Jobs, education and hackathons |
 | `skills.ts` | Skills, and the text of the four layers |

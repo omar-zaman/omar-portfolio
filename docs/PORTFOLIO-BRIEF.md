@@ -11,7 +11,7 @@ A visitor should be able to do these three things quickly:
 
 1. Understand within a few seconds what Omar does.
 2. See proof: a live product, real code, clear explanations.
-3. Email him or open his résumé from any page.
+3. Contact him or open his résumé from any page.
 
 Readers: recruiters (30-second scan), engineering managers (read one case study, open GitHub), founders of small teams.
 
@@ -22,7 +22,7 @@ Readers: recruiters (30-second scan), engineering managers (read one case study,
 - Say openly where AI coding tools were used.
 - Copy is plain English, first person, short sentences. No slogans.
 - The site shows curly apostrophes (’). This file may use straight ones.
-- Contact is a plain `mailto:` link. No contact form and no phone number.
+- One contact form, on `/contact`. The email address is also shown as a plain `mailto:` link. No phone number.
 - No loading screen, custom cursor, scroll hijacking, autoplay sound, particle background, glassmorphism, purple gradient or typing effect.
 - One 3D centrepiece only. Everything on the site must work without it.
 - No CMS, database, authentication, blog or dark-mode toggle.
@@ -96,6 +96,27 @@ Do not list Recharts as a skill.
 - Heading: Have a role or project in mind?
 - Text: Email is the best way to reach me.
 - Hours line: "I start at 4 PM in Pakistan", then the same time converted to the visitor's time zone.
+- The large email address is a `mailto:` link. The "Write an email" button goes to `/contact`.
+
+### Contact page (`/contact`)
+
+The "Contact" link in the header goes here.
+
+- H1: Have a role or project in mind?
+- Text: Tell me a little about it. Your message comes straight to my inbox.
+- Then the availability line from the hero, the hours line from the Contact section, and "Prefer your own email app?" with the email address as a `mailto:` link.
+- Search description: Send a message to Omar Zaman, a React developer who works across the MERN stack. Available for remote work, 25–30 hours a week.
+
+The form has three required fields: Name (100 characters at most), Email (254) and Message (5000).
+
+- Button: "Send message". While sending: "Sending…"
+- Sent: Thanks, your message has been sent.
+- Not sent: Your message could not be sent. Please try again, or email me directly. ("email me directly" is a `mailto:` link.)
+- Empty fields: Enter your name. / Enter your email address. / Write a message.
+- Wrong email: Enter an email address like name@example.com.
+- Too long: Use 100 characters or fewer. (254 for the email, 5000 for the message.)
+
+Messages are sent to Omar's email address through Resend, as plain text. They are not stored on the site or written to its logs.
 
 ## 5. Projects
 Screenshots, alt text and captions are listed in docs/SCREENSHOTS.md.
@@ -241,10 +262,11 @@ export const portrait = {
 ```
 docs/PORTFOLIO-BRIEF.md
 public/images/  public/models/  public/resume/
-src/app/                 layout, home, work/[slug], resume, not-found, sitemap, robots, opengraph-image
+src/app/                 layout, home, work/[slug], resume, contact, not-found, sitemap, robots, opengraph-image
 src/components/layout/   header, footer, section
 src/components/home/     homepage sections
 src/components/work/     project page parts, layer map
+src/components/contact/  contact form
 src/components/three/    layer scene, model portrait, capability check
 src/components/ui/       button, link
 src/content/             profile, experience, skills, projects, portrait (typed data)

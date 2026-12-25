@@ -85,6 +85,17 @@ for (const path of ALL_PAGES) {
   });
 }
 
+test("the footer has contact links on every page except the homepage", async ({
+  page,
+}) => {
+  const links = page.getByRole("contentinfo").getByRole("link");
+  await page.goto("/");
+  await expect(links).toHaveCount(0);
+  await page.getByRole("link", { name: "View résumé" }).click();
+  await expect(page).toHaveURL(RESUME);
+  await expect(links).toHaveCount(3);
+});
+
 test("the résumé page downloads the PDF", async ({ page }) => {
   await page.goto(RESUME);
   const link = page.getByRole("link", { name: "Download PDF" });

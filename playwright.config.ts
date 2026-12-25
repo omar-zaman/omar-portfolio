@@ -24,6 +24,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npm run start -- -p ${port}`,
     url: `http://localhost:${port}`,
+    // Overrides .env.local, so the tests can never send a real email.
+    env: { RESEND_API_KEY: "" },
     timeout: 240_000,
     reuseExistingServer: false,
   },

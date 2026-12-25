@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Omar Zaman's portfolio
 
-## Getting Started
+The portfolio site of Omar Zaman, a React developer who works across the MERN stack. It has a homepage, a page for each project and a résumé. It is built with Next.js, TypeScript and Tailwind CSS, with one Three.js scene on the homepage.
 
-First, run the development server:
+This site was built with AI coding tools.
+
+The facts, copy and design rules are in [docs/PORTFOLIO-BRIEF.md](docs/PORTFOLIO-BRIEF.md). Read it before changing anything.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+|---|---|
+| `npm run build` then `npm start` | Builds and serves the production site |
+| `npm run lint` | Checks the code with ESLint |
+| `npm test` | Builds the site, then tests it in Chromium at desktop and phone size |
+| `npm run resume:pdf` | Builds the site, then saves the résumé as a PDF |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The last two need a browser. Install it once with `npx playwright install chromium`.
 
-## Learn More
+Before publishing, set the site's address as described in [.env.example](.env.example).
 
-To learn more about Next.js, take a look at the following resources:
+## Edit the content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All text and links are in `src/content`. Components contain no facts about Omar.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| File | Contents |
+|---|---|
+| `profile.ts` | Name, links, availability, and the hero, about and contact text |
+| `projects.ts` | The projects and their pages |
+| `experience.ts` | Jobs, education and hackathons |
+| `skills.ts` | Skills, and the text of the four layers |
+| `portrait.ts` | The portrait |
 
-## Deploy on Vercel
+- If a fact is missing, give that item a `todo: "what is missing"` field. The site hides the item until the field is removed. Never write TODO in the text itself: the build fails.
+- Screenshots go in `public/images/work/<project>` and are listed in `projects.ts` with their real width and height.
+- The tests keep their own list of pages and links in `tests/site.ts`. Update it when you change an address or add a project.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Update the résumé
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The page at `/resume` is made from the files in `src/content`, so edit those first. Then run:
+
+```bash
+npm run resume:pdf
+```
+
+This replaces `public/resume/Omar-Zaman-Resume.pdf`, the file behind the "Download PDF" button. The résumé must fit on one page. If it does not, the command stops and keeps the old file.
+
+## Replace the portrait
+
+- **New photo:** save it over `public/images/omar-zaman.jpg`. Use a portrait shape of 3:4, such as 975 × 1300 pixels. If the photo shows something different, update `alt` in `src/content/portrait.ts`.
+- **3D scan:** follow [public/models/README.md](public/models/README.md). The photo stays as the fallback.

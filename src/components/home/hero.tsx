@@ -1,9 +1,11 @@
 import { ButtonLink } from "@/components/ui/button";
+import { TextLink } from "@/components/ui/link";
 import { getContent } from "@/content";
 
 /** Not a <Section>: it needs tighter spacing so everything fits on one screen. */
 export function Hero() {
   const { hero } = getContent().profile;
+  const [before, after] = hero.text.split(hero.textLink.label);
 
   return (
     <section
@@ -16,7 +18,9 @@ export function Hero() {
           {hero.heading}
         </h1>
         <p className="mt-5 max-w-copy md:col-span-6 md:mt-14">
-          {hero.text}
+          {before}
+          <TextLink href={hero.textLink.href}>{hero.textLink.label}</TextLink>
+          {after}
         </p>
         <div className="mt-5 md:col-span-6 md:mt-14 lg:col-span-5 lg:col-start-8">
           <p className="font-semibold text-balance">{hero.availability}</p>

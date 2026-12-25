@@ -21,6 +21,7 @@ Readers: recruiters (30-second scan), engineering managers (read one case study,
 - Do not call Omar an "expert", "senior", "passionate" or "ninja". No skill bars or percentages.
 - Say openly where AI coding tools were used.
 - Copy is plain English, first person, short sentences. No slogans.
+- The site shows curly apostrophes (’). This file may use straight ones.
 - Contact is a plain `mailto:` link. No contact form and no phone number.
 - No loading screen, custom cursor, scroll hijacking, autoplay sound, particle background, glassmorphism, purple gradient or typing effect.
 - One 3D centrepiece only. Everything on the site must work without it.
@@ -40,7 +41,7 @@ Readers: recruiters (30-second scan), engineering managers (read one case study,
 | Languages | English (professional), Urdu (fluent) |
 
 **Experience: Alphinex Solutions, remote, June 2025 – November 2026**
-IT solutions company. Omar worked on StaffVertex, its own product.
+IT solutions company. Omar worked on StaffVertex, its own product, from November 2025. StaffVertex was in development before its 2026 launch.
 - React Developer, around December 2025 – November 2026
 - Intern, June 2025 – around December 2025
 
@@ -63,7 +64,7 @@ Do not list Recharts as a skill.
 
 **Hero**
 - H1: I'm Omar Zaman, a React developer who works across the MERN stack.
-- Text: I spent about 18 months working on StaffVertex, a live time-tracking product, starting as an intern and moving up to React Developer. I now study AI and am looking for remote work.
+- Text: I spent about 18 months at Alphinex Solutions, starting as an intern and moving up to React Developer. For about 12 of them I worked on StaffVertex, a live time-tracking product. I now study AI and am looking for remote work.
 - Buttons: "See my work" (to #work), "View résumé" (to /resume)
 - Availability line: Available for remote work, 25–30 hours a week
 
@@ -105,10 +106,10 @@ Each project page follows the same order: summary, my part, the problem, how it 
 - Type: professional work at Alphinex Solutions. Link: https://www.staffvertex.com/
 - What it is: time tracking and project management for remote and hybrid teams, with a desktop app and a web dashboard.
 - Omar's part: the landing, How It Works, About and Contact pages; three reports (members, projects, and time and activity); work on the Members and Projects modules; bug fixes across the product; testing other developers' features with Playwright; occasional back-end work.
-- Reports: the time and activity report is the one currently live in the app.
+- Reports: of the three, the time and activity report is currently live.
 - Credit line: "Professional work at Alphinex Solutions, sometimes using AI coding tools."
 - Layers: Interface.
-- Screenshots: allowed. Use the landing, dashboard preview, How It Works, About and Contact images. The three app screenshots (reports, members, projects) stay hidden until they are retaken with sample data.
+- Screenshots: allowed. Use the landing, dashboard preview, How It Works, About and Contact images. Do not use app screenshots (reports, members, projects) until they are retaken with sample data.
 - Problem: companies with remote or hybrid employees need a way to manage projects and track time.
 - Left out by choice: stack, hard part, result, details of back-end work.
 - What I'd do next: "I'd add more Playwright tests around the reports, so changes to the numbers are caught early."
@@ -151,7 +152,7 @@ Each project page follows the same order: summary, my part, the problem, how it 
 ### StackSight (`/work/stacksight`)
 - Type: personal project. Live: https://stack-sight-omega.vercel.app/
 - What it is: a study tool for CSC103 Programming Fundamentals (Java), made for Omar's classmates.
-- Content: 6 modules, 21 lessons, a quiz for each module, progress tracking, weak-topic flags for scores below 60%, bookmarks, a 2-minute Flash-Trace challenge, and an editor that runs a subset of Java in the browser.
+- Content: 6 modules, 21 lessons, a quiz for each module, progress tracking, weak-topic flags for modules with a quiz score below 60%, bookmarks, a 2-minute Flash-Trace challenge, and an editor that runs a subset of Java in the browser.
 - No back end.
 - Layers: Interface and Logic.
 - Omar's part: he built the whole project on his own.
@@ -207,7 +208,7 @@ One interface panel, seen at an angle. As the visitor scrolls through the "One s
 
 **Performance**
 - The hero text must never wait for 3D.
-- Show a static SVG first. Load the canvas with a dynamic import when the browser is idle and the section is near.
+- Show an SVG first, which opens with the scroll in the same way. Load the canvas with a dynamic import when the browser is idle and the section is near.
 - `frameloop="demand"`, pixel ratio capped at 1.5, no shadows, no post-processing.
 - Keep the SVG and never load Three.js when: reduced motion is on, WebGL is missing, or data saver is on.
 

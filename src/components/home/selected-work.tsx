@@ -16,7 +16,13 @@ function LeadImage({
 }) {
   const image = project.images.find(({ lead }) => lead);
   return (
-    image && <ProjectFigure image={image} sizes={sizes} className={className} />
+    image && (
+      <ProjectFigure
+        image={{ ...image, ...image.homeCrop }}
+        sizes={sizes}
+        className={className}
+      />
+    )
   );
 }
 
@@ -40,11 +46,15 @@ function Details({ project }: { project: Project }) {
       {project.myPart.length > 0 && (
         <>
           <h4>My part</h4>
-          <ul className="mt-1 mb-5 list-disc pl-5 marker:text-(--tone-muted)">
-            {project.myPart.map(({ text }) => (
-              <li key={text}>{text}</li>
-            ))}
-          </ul>
+          {project.myPart.length === 1 ? (
+            <p className="mb-5">{project.myPart[0].text}</p>
+          ) : (
+            <ul className="mt-1 mb-5 list-disc pl-5 marker:text-(--tone-muted)">
+              {project.myPart.map(({ text }) => (
+                <li key={text}>{text}</li>
+              ))}
+            </ul>
+          )}
         </>
       )}
       <h4>Layers</h4>

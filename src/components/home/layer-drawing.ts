@@ -137,3 +137,17 @@ const table: SlabDetails = {
 
 /** From the top of the stack down, in the same order as the text. */
 export const slabs = [dashboard, connectedNodes, requestBars, table];
+
+/** How far down each slab's back corner sits when the stack is closed. */
+export const closedTops = slabs.map(
+  (_, i) =>
+    DRAWING.height / 2 -
+    (LEFT.y + RIGHT.y) / 2 -
+    THICKNESS * (slabs.length / 2 - i),
+);
+
+/**
+ * How far open the stack is, from 0 to 1, for a scroll position. It opens
+ * quickly at first, so the second slab shows by the time it is active.
+ */
+export const openness = (progress: number) => 1 - (1 - progress) ** 2;

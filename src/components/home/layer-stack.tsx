@@ -1,4 +1,5 @@
 import {
+  closedTops,
   DRAWING,
   FRONT,
   LEFT,
@@ -25,7 +26,8 @@ const points = (...corners: { x: number; y: number }[]) =>
 const down = ({ x, y }: { x: number; y: number }) => ({ x, y: y + THICKNESS });
 
 /**
- * The four separated slabs from section 7 of the brief, for dark sections.
+ * The four slabs from section 7 of the brief, for dark sections. The CSS
+ * variable --open separates them: 0 is one closed panel, 1 is fully open.
  * Decorative: the text next to it explains each layer. It is also the
  * fallback for the 3D version, so it must not depend on JavaScript.
  */
@@ -54,52 +56,58 @@ export function LayerStack({
               key={i}
               transform={`translate(${ORIGIN.x} ${ORIGIN.y + i * STEP})`}
             >
-              {i < slabs.length - 1 && (
-                <path
-                  d={[LEFT, RIGHT]
-                    .map(({ x, y }) => `M${x} ${y + THICKNESS}V${y + STEP}`)
-                    .join("")}
-                  strokeDasharray="4 6"
-                  className="fill-none stroke-text-inverse-muted/60"
-                />
-              )}
-              <path
-                d={`M${RIGHT.x} ${RIGHT.y}H${DRAWING.width - ORIGIN.x}`}
-                className="hidden stroke-text-inverse-muted/40 lg:block"
-              />
               <g
-                strokeLinejoin="round"
-                className={
-                  i === active ? "stroke-amber" : "stroke-blue-light/50"
-                }
+                style={{
+                  transform: `translateY(calc((1 - var(--open, 1)) * ${closedTops[i] - ORIGIN.y - i * STEP}px))`,
+                }}
               >
-                <polygon
-                  points={points(LEFT, FRONT, down(FRONT), down(LEFT))}
-                  className="fill-ink"
-                />
-                <polygon
-                  points={points(FRONT, RIGHT, down(RIGHT), down(FRONT))}
-                  className="fill-ink"
-                />
-                <polygon
-                  points={points({ x: 0, y: 0 }, RIGHT, FRONT, LEFT)}
-                  className="fill-ink-raised"
-                />
-              </g>
-              <g transform={TILT}>
+                {i < slabs.length - 1 && (
+                  <path
+                    d={[LEFT, RIGHT]
+                      .map(({ x, y }) => `M${x} ${y + THICKNESS}V${y + STEP}`)
+                      .join("")}
+                    strokeDasharray="4 6"
+                    className="fill-none stroke-text-inverse-muted/60 pinned:hidden"
+                  />
+                )}
                 <path
-                  d={lines
-                    .map(([x1, y1, x2, y2]) => `M${x1} ${y1}L${x2} ${y2}`)
-                    .join("")}
-                  strokeWidth="2"
-                  className="fill-none stroke-blue-light/50"
+                  d={`M${RIGHT.x} ${RIGHT.y}H${DRAWING.width - ORIGIN.x}`}
+                  className="hidden stroke-text-inverse-muted/40 lg:block pinned:lg:hidden"
                 />
-                {boxes.map(({ tone, ...box }, key) => (
-                  <rect key={key} {...box} rx="2" className={fill(tone)} />
-                ))}
-                {discs.map(({ x, y, radius, tone }, key) => (
-                  <circle key={key} cx={x} cy={y} r={radius} className={fill(tone)} />
-                ))}
+                <g
+                  strokeLinejoin="round"
+                  className={
+                    i === active ? "stroke-amber" : "stroke-blue-light/50"
+                  }
+                >
+                  <polygon
+                    points={points(LEFT, FRONT, down(FRONT), down(LEFT))}
+                    className="fill-ink"
+                  />
+                  <polygon
+                    points={points(FRONT, RIGHT, down(RIGHT), down(FRONT))}
+                    className="fill-ink"
+                  />
+                  <polygon
+                    points={points({ x: 0, y: 0 }, RIGHT, FRONT, LEFT)}
+                    className="fill-ink-raised"
+                  />
+                </g>
+                <g transform={TILT}>
+                  <path
+                    d={lines
+                      .map(([x1, y1, x2, y2]) => `M${x1} ${y1}L${x2} ${y2}`)
+                      .join("")}
+                    strokeWidth="2"
+                    className="fill-none stroke-blue-light/50"
+                  />
+                  {boxes.map(({ tone, ...box }, key) => (
+                    <rect key={key} {...box} rx="2" className={fill(tone)} />
+                  ))}
+                  {discs.map(({ x, y, radius, tone }, key) => (
+                    <circle key={key} cx={x} cy={y} r={radius} className={fill(tone)} />
+                  ))}
+                </g>
               </g>
             </g>
           );

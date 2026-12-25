@@ -23,15 +23,16 @@ export const profile: Profile = {
   },
   hero: {
     heading:
-      "I'm Omar Zaman, a React developer who works across the MERN stack.",
-    text: "I spent about 18 months working on StaffVertex, a live time-tracking product, starting as an intern and moving up to React Developer. I now study AI and am looking for remote work.",
+      "I’m Omar Zaman, a React developer who works across the MERN stack.",
+    text: "I spent about 18 months at Alphinex Solutions, starting as an intern and moving up to React Developer. For about 12 of them I worked on StaffVertex, a live time-tracking product. I now study AI and am looking for remote work.",
+    textLink: { label: "StaffVertex", href: "/work/staffvertex" },
     primaryAction: { label: "See my work", href: "#work" },
     secondaryAction: { label: "View résumé", href: "/resume" },
     availability: "Available for remote work, 25–30 hours a week",
   },
   about: {
     heading: "I like building things people around me need",
-    text: "When my classmates and I were struggling with Java, I built StackSight, a study tool with lessons, quizzes and a place to run code. At StaffVertex I also tested other developers' features with Playwright, which taught me to look for what breaks before a user finds it.",
+    text: "When my classmates and I were struggling with Java, I built StackSight, a study tool with lessons, quizzes and a place to run code. At StaffVertex I also tested other developers’ features with Playwright, which taught me to look for what breaks before a user finds it.",
   },
   contact: {
     heading: "Have a role or project in mind?",

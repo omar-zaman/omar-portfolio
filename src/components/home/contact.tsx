@@ -12,9 +12,8 @@ export function Contact() {
       <h2 id="contact-heading">{contact.heading}</h2>
       <p className="mt-4 text-(--tone-muted)">{contact.text}</p>
 
-      {/* Plain text, because text inside a link is hard to select. */}
       <p className="mt-10 text-[clamp(1.25rem,0.5rem+3.6vw,3.25rem)] leading-tight font-semibold tracking-tight wrap-anywhere">
-        {email}
+        <TextLink href={`mailto:${email}`}>{email}</TextLink>
       </p>
 
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-7">

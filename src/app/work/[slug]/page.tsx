@@ -8,7 +8,7 @@ import { CaseStudyPart } from "@/components/work/case-study-part";
 import { Copy } from "@/components/work/copy";
 import { LayerMap } from "@/components/work/layer-map";
 import { ProjectFigure } from "@/components/work/project-figure";
-import { getContent } from "@/content";
+import { getContent, getProject } from "@/content";
 import { pageMetadata } from "@/lib/page-metadata";
 import { projectData } from "@/lib/structured-data";
 
@@ -20,13 +20,12 @@ export async function generateMetadata({
   params,
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const { profile, work } = getContent();
-  const project = work.projects.find((item) => item.slug === slug);
+  const project = getProject(slug);
   if (!project) notFound();
 
   const path = `/work/${slug}`;
   return pageMetadata({
-    title: `${project.name} | ${profile.name}`,
+    title: `${project.name} | ${getContent().profile.name}`,
     // The type shows that this page is about Omar's work, not the product's own site.
     description: `${project.summary} ${project.type}.`,
     path,
@@ -41,11 +40,11 @@ export default async function ProjectPage({
   params,
 }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) notFound();
+
   const { projects } = getContent().work;
   const index = projects.findIndex((item) => item.slug === slug);
-  if (index === -1) notFound();
-
-  const project = projects[index];
   const next = projects[(index + 1) % projects.length];
   const leadImage = project.images.find(({ lead }) => lead);
   const imagesFor = (id: string) =>
@@ -53,24 +52,20 @@ export default async function ProjectPage({
 
   const { employment } = project;
   const facts = [
-    // For employed work the credit line already gives the type.
-    { label: "Type", text: employment ? undefined : project.type },
+    // The credit line already gives the type.
+    { label: "Type", text: project.credit ? undefined : project.type },
     { label: "Role", text: employment?.role },
     { label: "Team", text: employment?.team },
+    // Employed work has a longer list, shown beside these facts.
+    {
+      label: "My part",
+      text: employment
+        ? undefined
+        : project.myPart.map(({ text }) => text).join(" "),
+    },
     { label: "Credit", text: project.credit?.text },
     { label: "Stack", text: project.stack?.items.join(", ") },
   ].filter(({ text }) => text);
-
-  const myPart =
-    project.myPart.length === 1 ? (
-      <p>{project.myPart[0].text}</p>
-    ) : (
-      <ul className="list-disc space-y-1 pl-5 marker:text-(--tone-muted)">
-        {project.myPart.map(({ text }) => (
-          <li key={text}>{text}</li>
-        ))}
-      </ul>
-    );
 
   return (
     <article>
@@ -117,7 +112,11 @@ export default async function ProjectPage({
             <h2 id="my-part-heading" className="text-h3">
               What I did
             </h2>
-            <div className="mt-2 max-w-copy">{myPart}</div>
+            <ul className="mt-2 max-w-copy list-disc space-y-1 pl-5 marker:text-(--tone-muted)">
+              {project.myPart.map(({ text }) => (
+                <li key={text}>{text}</li>
+              ))}
+            </ul>
           </section>
         )}
 
@@ -146,18 +145,8 @@ export default async function ProjectPage({
           />
         )}
         <div>
-          {!employment && project.myPart.length > 0 && (
-            <CaseStudyPart
-              id="my-part"
-              heading="My part"
-              images={imagesFor("my-part")}
-            >
-              {myPart}
-            </CaseStudyPart>
-          )}
-
           {project.sections.map(
-            ({ id, heading, paragraphs, points, items, diagram }) => (
+            ({ id, heading, paragraphs, items, diagram }) => (
               <CaseStudyPart
                 key={id}
                 id={id}
@@ -171,15 +160,6 @@ export default async function ProjectPage({
                     <Copy>{text}</Copy>
                   </p>
                 ))}
-                {points && (
-                  <ul className="list-disc space-y-1 pl-5 marker:text-(--tone-muted)">
-                    {points.map((text) => (
-                      <li key={text}>
-                        <Copy>{text}</Copy>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </CaseStudyPart>
             ),
           )}

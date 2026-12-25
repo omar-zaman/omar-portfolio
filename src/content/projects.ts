@@ -12,9 +12,9 @@ export const work: Work = {
       tagline: "Time tracking for remote and hybrid teams",
       employment: {
         intro:
-          "Companies with remote or hybrid employees need a way to manage projects and track time. StaffVertex is a live product built for them.",
+          "Companies with remote or hybrid employees need a way to manage projects and track time. StaffVertex is a live product built for them. It was in development before its 2026 launch, and I worked on it from November 2025.",
         role: "Intern from June 2025, then React Developer from around December 2025 to November 2026",
-        team: "Team work on Alphinex Solutions' own product. This page covers my part of it.",
+        team: "Team work on Alphinex Solutions’ own product. This page covers my part of it.",
       },
       credit: {
         text: "Professional work at Alphinex Solutions, sometimes using AI coding tools.",
@@ -22,11 +22,11 @@ export const work: Work = {
       myPart: [
         { text: "The landing, How It Works, About and Contact pages" },
         {
-          text: "Three reports: members, projects, and time and activity. The time and activity report is live in the app.",
+          text: "Three reports: members, projects, and time and activity. Of the three, the time and activity report is currently live.",
         },
         { text: "Work on the Members and Projects modules" },
         { text: "Bug fixes across the product" },
-        { text: "Testing other developers' features with Playwright" },
+        { text: "Testing other developers’ features with Playwright" },
         { text: "Occasional back-end work" },
       ],
       layers: [{ name: "Interface" }],
@@ -37,7 +37,7 @@ export const work: Work = {
           width: 1380,
           height: 518,
           alt: 'StaffVertex landing page with the headline "Free to start. Time tracking and project management for teams" beside a laptop showing the product',
-          caption: "Landing page",
+          caption: "StaffVertex landing page",
           lead: true,
         },
         {
@@ -76,30 +76,6 @@ export const work: Work = {
           section: "public-pages",
           item: "Contact",
         },
-        {
-          todo: "Hidden: shows an empty workspace. Replace with a screenshot that has sample data.",
-          src: "/images/work/staffvertex/06-time-and-activity-report.png",
-          width: 1902,
-          height: 892,
-          alt: "Time and Activity report with date, member, project and task filters, summary totals and an empty results table",
-          caption: "Time and Activity report, shown in an empty workspace",
-        },
-        {
-          todo: "Hidden: shows an empty workspace. Replace with a screenshot that has sample data.",
-          src: "/images/work/staffvertex/07-members.png",
-          width: 1920,
-          height: 888,
-          alt: "Members page with status tabs, search, filters and one member card",
-          caption: "Members module",
-        },
-        {
-          todo: "Hidden: shows an empty workspace. Replace with a screenshot that has sample data.",
-          src: "/images/work/staffvertex/08-projects.png",
-          width: 1920,
-          height: 894,
-          alt: "Projects page with status tabs, filters, sorting and one project card",
-          caption: "Projects module",
-        },
       ],
       sections: [
         {
@@ -131,7 +107,7 @@ export const work: Work = {
           id: "reports",
           heading: "The reports",
           paragraphs: [
-            "Inside the app, I worked on three reports: members, projects, and time and activity. The time and activity report is live in the app.",
+            "Inside the app, I worked on three reports: members, projects, and time and activity. Of the three, the time and activity report is currently live.",
             "I also worked on the Members and Projects modules, and fixed bugs across the product.",
           ],
         },
@@ -145,9 +121,9 @@ export const work: Work = {
         },
         {
           id: "next",
-          heading: "What I'd do next",
+          heading: "What I’d do next",
           paragraphs: [
-            "I'd add more Playwright tests around the reports, so changes to the numbers are caught early.",
+            "I’d add more Playwright tests around the reports, so changes to the numbers are caught early.",
           ],
         },
       ],
@@ -201,7 +177,7 @@ export const work: Work = {
           width: 1600,
           height: 935,
           alt: "DataForge schema designer listing the columns of a customers table",
-          caption: "Schema designer, using the project's demo schema",
+          caption: "Schema designer, using the project’s demo schema",
           section: "how-it-works",
         },
         {
@@ -211,6 +187,11 @@ export const work: Work = {
           alt: "Diagram linking the customers table to the orders table",
           caption: "Live diagram of linked tables",
           lead: true,
+          homeCrop: {
+            src: "/images/work/dataforge/02-table-diagram-home.png",
+            width: 800,
+            height: 470,
+          },
         },
       ],
       sections: [
@@ -218,7 +199,7 @@ export const work: Work = {
           id: "problem",
           heading: "The problem",
           paragraphs: [
-            "Apps need realistic data for testing and demos. Writing it by hand is slow, using real customer data risks people's privacy, and random rows often break the links between tables. DataForge generates data that keeps those links intact.",
+            "Apps need realistic data for testing and demos. Writing it by hand is slow, using real customer data risks people’s privacy, and random rows often break the links between tables. DataForge generates data that keeps those links intact.",
             "Take two linked tables, customers and orders. Every order belongs to a customer. If the test data has an order for a customer who does not exist, it no longer behaves like real data.",
           ],
         },
@@ -260,9 +241,9 @@ export const work: Work = {
         },
         {
           id: "next",
-          heading: "What I'd do next",
+          heading: "What I’d do next",
           paragraphs: [
-            "I'd put a public demo online so people can try it without setting it up.",
+            "I’d put a public demo online so people can try it without setting it up.",
           ],
         },
       ],
@@ -324,14 +305,13 @@ export const work: Work = {
           heading: "Why I built it",
           paragraphs: [
             "This was one of the first projects I built to practise my skills.",
-            "A factory management system is good practice because its parts depend on each other. A sales order, for example, changes how much stock is available for the next one.",
           ],
         },
         {
           id: "how-it-works",
           heading: "How it works",
           paragraphs: [
-            "Stock is tracked with three numbers: current, reserved and available. Creating a pending sales order reserves the stock it needs. Available stock is current stock minus reserved stock, so the same goods are not counted as free twice.",
+            "Stock is tracked with three numbers: current, reserved and available. Creating a pending sales order reserves the stock it needs. Available stock is current stock minus reserved stock.",
             "The sample data below shows this. There are 120 steel shelves, 20 of them are reserved, and 100 are available.",
             "On the buying side, purchase orders update the stock of materials.",
             "The screens are built with React and Tailwind CSS. The data is stored in MongoDB through Mongoose, and NextAuth handles sign-in.",
@@ -366,9 +346,9 @@ export const work: Work = {
         },
         {
           id: "next",
-          heading: "What I'd do next",
+          heading: "What I’d do next",
           paragraphs: [
-            "I'd add automated tests for the stock rules, because every order depends on them.",
+            "I’d add automated tests for the stock rules, because every order depends on them.",
           ],
         },
       ],
@@ -418,6 +398,11 @@ export const work: Work = {
           alt: "Java code on the left and its printed receipt output on the right",
           caption: "Running Java in the browser",
           lead: true,
+          homeCrop: {
+            src: "/images/work/stacksight/02-java-sandbox-home.png",
+            width: 864,
+            height: 449,
+          },
         },
         {
           src: "/images/work/stacksight/03-lesson.png",
@@ -440,13 +425,13 @@ export const work: Work = {
           id: "how-it-works",
           heading: "How it works",
           paragraphs: [
-            "The material is split into 6 modules with 21 lessons, and each module has a quiz. A score below 60% flags the topic as weak, so a student knows which lesson to go back to.",
+            "The material is split into 6 modules with 21 lessons, and each module has a quiz. A score below 60% flags the module as weak, so a student knows which module to go back to.",
             "Students can also practise by writing code. The editor runs a subset of Java, which means a chosen part of the language and not all of it. The example at the top of this page uses arrays, a `for` loop and `printf`, and shows its output beside the code.",
             "Progress tracking shows how much of the course is done, and bookmarks keep things to return to. For a quick challenge there is Flash-Trace, which lasts 2 minutes.",
-            "StackSight has no back end. The Java code runs in the student's browser, and is not sent to a server to be compiled.",
+            "StackSight has no back end. The Java code runs in the student’s browser, and is not sent to a server to be compiled.",
           ],
           diagram: {
-            caption: "How a quiz leads back to the right lesson",
+            caption: "How a quiz leads back to the right module",
             steps: [
               { title: "Lesson", text: "Read about a topic." },
               { title: "Quiz", text: "Answer the questions for the module." },
@@ -455,14 +440,14 @@ export const work: Work = {
                 text: "Added when the score is below 60%.",
               },
             ],
-            returnLabel: "Back to the lesson",
+            returnLabel: "Back to the module",
           },
         },
         {
           id: "next",
-          heading: "What I'd do next",
+          heading: "What I’d do next",
           paragraphs: [
-            "I'd cover the rest of the Java course and add more practice exercises.",
+            "I’d cover the rest of the Java course and add more practice exercises.",
           ],
         },
       ],

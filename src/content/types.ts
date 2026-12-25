@@ -49,6 +49,8 @@ export type Profile = {
   hero: {
     heading: string;
     text: string;
+    /** The label must appear once in `text`, where it becomes a link. */
+    textLink: Link;
     primaryAction: Link;
     secondaryAction: Link;
     availability: string;
@@ -120,11 +122,9 @@ export type CaseStudySection = {
     | "how-it-works"
     | "hard-part"
     | "testing"
-    | "result"
     | "next";
   heading: string;
   paragraphs?: string[];
-  points?: string[];
   /** Short texts, each beside the image that has the same `item` title. */
   items?: { title: string; text: string }[];
   diagram?: Diagram;
@@ -138,8 +138,10 @@ export type ProjectImage = {
   caption: string;
   /** The main image of the project. Set on exactly one image per project. */
   lead?: true;
+  /** A closer crop of the lead image, for its smaller place on the homepage. */
+  homeCrop?: { src: string; width: number; height: number };
   /** The part of the project page that shows it. The lead image needs none. */
-  section?: "my-part" | CaseStudySection["id"];
+  section?: CaseStudySection["id"];
   /** The title of the item in that section that the image sits beside. */
   item?: string;
 };

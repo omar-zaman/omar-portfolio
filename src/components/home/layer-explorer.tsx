@@ -7,6 +7,7 @@ import { CanvasBoundary } from "@/components/three/canvas-boundary";
 import { useCanRender3D } from "@/components/three/use-can-render-3d";
 import { useNearAndIdle } from "@/components/three/use-near-and-idle";
 import { useMediaQuery } from "@/lib/use-media-query";
+import { openness } from "./layer-drawing";
 import { LayerStack } from "./layer-stack";
 
 /** Rendering this is what downloads Three.js. */
@@ -52,6 +53,7 @@ export function LayerExplorer({
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
     const next = Math.min(items.length - 1, Math.floor(progress * items.length));
     if (next !== active) setActive(next);
+    drawingRef.current?.style.setProperty("--scrolled", `${openness(progress)}`);
   });
 
   const near = useNearAndIdle(drawingRef);
@@ -62,7 +64,7 @@ export function LayerExplorer({
   const show3D = able && !failed;
 
   return (
-    <div ref={trackRef} className="pinned:lg:h-[280svh]">
+    <div ref={trackRef} className="pinned:lg:h-[200svh]">
       {/*
        * 7 of the 12 page columns including their gap, so the lines reach the
        * text. When pinned, the drawing is sized to fit the window's height.
@@ -78,7 +80,7 @@ export function LayerExplorer({
             <div
               ref={drawingRef}
               aria-hidden="true"
-              className="relative aspect-620/764 pinned:max-lg:mx-auto pinned:max-lg:h-full"
+              className="relative aspect-620/764 [--open:1] pinned:[--open:var(--scrolled,0)] pinned:noscript:[--open:1] pinned:max-lg:mx-auto pinned:max-lg:h-full"
             >
               <LayerStack
                 active={pinned ? active : 0}

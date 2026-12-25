@@ -1,6 +1,6 @@
 import { ButtonLink } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/link";
-import { getContent } from "@/content";
+import { getContent, getProject } from "@/content";
 import { homeImage, pageMetadata } from "@/lib/page-metadata";
 
 const { profile } = getContent();
@@ -57,9 +57,7 @@ export default function ResumePage() {
       <section>
         <h2>Experience</h2>
         {experience.jobs.map((job) => {
-          const product = work.projects.find(
-            ({ slug }) => slug === job.projectSlug,
-          );
+          const product = getProject(job.projectSlug);
           return (
             <div key={job.company}>
               <h3>

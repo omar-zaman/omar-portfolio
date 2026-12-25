@@ -1,9 +1,9 @@
 import { Section } from "@/components/layout/section";
 import { TextLink } from "@/components/ui/link";
-import { getContent } from "@/content";
+import { getContent, getProject } from "@/content";
 
 export function Experience() {
-  const { experience, work } = getContent();
+  const { experience } = getContent();
 
   return (
     <Section tone="light" labelledBy="experience-heading">
@@ -50,7 +50,7 @@ export function Experience() {
       ))}
 
       {experience.hackathons.map(({ name, place, role, entry, projectSlug }) => {
-        const project = work.projects.find(({ slug }) => slug === projectSlug);
+        const project = getProject(projectSlug);
         return (
           <article key={name} className="mt-10 md:col-span-5 md:mt-20">
             <h3>{name}</h3>

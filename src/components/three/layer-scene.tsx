@@ -17,6 +17,7 @@ import {
 } from "three";
 import {
   DRAWING,
+  openness,
   ORIGIN,
   SLAB,
   slabs,
@@ -28,8 +29,8 @@ import {
 import { useCanvasStatus, type CanvasStatus } from "./use-canvas-status";
 
 /*
- * The camera copies the SVG's tilt, matrix(0.8 0.3 -0.8 0.3), so the separated
- * slabs cover the SVG exactly. It is orthographic, 45° around the slabs, and
+ * The camera copies the SVG's tilt, matrix(0.8 0.3 -0.8 0.3), so the slabs
+ * cover the SVG exactly. It is orthographic, 45° around the slabs, and
  * raised by the angle whose sine is 0.3 / 0.8.
  */
 const SIN = 0.3 / 0.8;
@@ -61,12 +62,6 @@ const heights = slabs.map((_, i) => ({
   closed: DEPTH * (slabs.length / 2 - i),
   open: -toHeight(CENTRE.y + i * STEP),
 }));
-
-/** Opens quickly at first, so the second slab shows by the time it is active. */
-const easeOut = (progress: number) => 1 - (1 - progress) ** 2;
-
-/** How long the slabs take to leave the SVG's position after the swap. */
-const INTRO_SECONDS = 0.5;
 
 /** Reads the design tokens, so the hex values stay in globals.css. */
 function readPalette() {
@@ -216,7 +211,6 @@ function Scene({ progress, active, ...status }: SceneProps) {
   const get = useThree((state) => state.get);
   const width = useThree((state) => state.size.width);
   const groups = useRef<(Group | null)[]>([]);
-  const intro = useRef(1);
   const [palette] = useState(readPalette);
   const [geometry] = useState(createGeometry);
 
@@ -233,20 +227,13 @@ function Scene({ progress, active, ...status }: SceneProps) {
 
   useMotionValueEvent(progress, "change", () => get().invalidate());
 
-  useFrame(({ invalidate }, delta) => {
-    // The first frame matches the separated SVG, so the swap cannot be seen.
-    // The slabs then move to where the scroll position says they should be.
-    const scrolled = easeOut(progress.get());
-    const open = MathUtils.lerp(scrolled, 1, easeOut(intro.current));
+  // The SVG opens in the same way, so the swap from it does not move the slabs.
+  useFrame(() => {
+    const open = openness(progress.get());
     groups.current.forEach((group, i) => {
       const { closed, open: separated } = heights[i];
       group?.position.setY(MathUtils.lerp(closed, separated, open));
     });
-    if (intro.current > 0) {
-      // Capped, because the first delta includes the time before this scene.
-      intro.current = Math.max(0, intro.current - Math.min(delta, 0.05) / INTRO_SECONDS);
-      invalidate();
-    }
   });
 
   return (

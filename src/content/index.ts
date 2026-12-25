@@ -41,3 +41,6 @@ const drafts = { profile, experience, skills, work, portrait };
 export function getContent() {
   return removePending(drafts) as Ready<typeof drafts>;
 }
+
+export const getProject = (slug: string) =>
+  getContent().work.projects.find((project) => project.slug === slug);

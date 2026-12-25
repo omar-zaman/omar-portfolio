@@ -15,6 +15,8 @@ const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
   weight: "400",
+  // Only some project pages show code, so the others should not download it.
+  preload: false,
 });
 
 export const metadata: Metadata = {
